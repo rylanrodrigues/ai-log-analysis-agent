@@ -1,34 +1,208 @@
+Here is a more professional, human-sounding version you can use in your `README.md`:
+
+```md
 # AI Log Analysis Agent
 
-This file explains what the project does, what every file is used for, and how to run it in Antigravity without Docker.
+AI Log Analysis Agent is a full-stack web application designed to help analyze log data more efficiently. The project focuses on identifying different types of logs and supporting the verification of alert results.
 
-## What this project does
+The system can classify logs into categories such as system logs, application logs, and security logs. It can also help determine whether an alert is a true positive, true negative, false positive, or false negative. This can be useful in situations where large amounts of log data need to be reviewed and security or system alerts must be checked carefully.
 
-This is a full-stack log-analysis application. A user can upload a dataset or paste one log into a browser dashboard. The Python backend:
+## Project Overview
 
-1. Classifies the record as a `system`, `application`, or `security` log.
-2. Predicts whether the record represents a possible incident.
-3. Assigns confidence, severity, and a human-readable explanation.
-4. Stores the log and result in PostgreSQL.
-5. Lets an analyst mark the real answer as incident or benign.
-6. Calculates true positives, true negatives, false positives, and false negatives.
-7. Trains a supervised incident model and displays held-out accuracy, precision, recall, and F1 score.
+Modern applications, servers, and security tools generate a large amount of log data. Reviewing these logs manually can take a lot of time, especially when alerts need to be verified. Some alerts may point to real issues, while others may be incorrect or harmless.
 
-The type and incident decisions are separate. An application log can contain a security incident.
+This project was created to make the log review process easier. It provides a simple web interface where users can upload log data, analyze individual log messages, train a model, and view previous results.
 
-TP, TN, FP, and FN only become available after the uploaded dataset supplies a ground-truth label or an analyst reviews the prediction.
+The goal of the project is not to replace human review, but to assist analysts by giving them a faster way to organize and understand log data.
 
-## Frameworks used
+## Main Features
 
-- Frontend: plain HTML, CSS, and JavaScript. No React, Vue, Angular, Node.js, or frontend build step is required.
-- Backend: FastAPI.
-- Database: PostgreSQL through SQLAlchemy and Psycopg.
-- Machine learning: scikit-learn.
+- Upload log datasets
+- Analyze individual log messages
+- Classify logs as system, application, or security logs
+- Predict whether an alert is a true positive, true negative, false positive, or false negative
+- Train a machine learning model
+- View model accuracy and performance
+- Store analyzed results in a PostgreSQL database
+- View previous analysis results through a simple dashboard
 
-## Simple folder structure
+## Technologies Used
+
+### Python
+
+Python is used for the backend and machine learning logic. It handles the main application code, data processing, model training, and prediction.
+
+### FastAPI
+
+FastAPI is used to build the backend API. It provides the routes used by the frontend to upload logs, analyze log messages, train the model, and fetch stored results.
+
+### PostgreSQL
+
+PostgreSQL is used as the database for the project. It stores uploaded logs, predictions, confidence scores, and review results.
+
+### SQLAlchemy
+
+SQLAlchemy is used to connect the Python backend with the PostgreSQL database. It helps define database tables and makes it easier to read and write data from Python.
+
+### Scikit-learn
+
+Scikit-learn is used for the machine learning model. The model is trained using sample log data and reviewed examples so it can predict log types and alert verification results.
+
+### HTML, CSS, and JavaScript
+
+The frontend is built using plain HTML, CSS, and JavaScript. No frontend framework is used. This keeps the project simple, lightweight, and easier to understand.
+
+### Uvicorn
+
+Uvicorn is used to run the FastAPI application locally during development.
+
+## Frontend Pages
+
+The frontend is split into multiple pages to keep the dashboard simple and organized.
+
+### Dashboard
+
+The dashboard gives a basic overview of the project and provides navigation to the main sections of the application.
+
+### Model Training
+
+The model training page allows the user to train the machine learning model and view performance details such as accuracy, precision, recall, and F1 score.
+
+### Upload Dataset
+
+The upload page allows the user to upload a dataset of logs for analysis.
+
+### Analyze Log
+
+The analyze page allows the user to enter a single log message and receive a prediction. The result includes the log type, alert verification result, confidence score, and explanation.
+
+### Results
+
+The results page shows previously analyzed logs that have been saved in the database.
+
+## Log Categories
+
+The project currently supports the following log categories:
+
+- System log
+- Application log
+- Security log
+
+## Alert Verification Categories
+
+The project can classify alert results into the following categories:
+
+- True Positive
+- True Negative
+- False Positive
+- False Negative
+
+### True Positive
+
+A true positive means the system correctly detected a real issue.
+
+Example: A failed login attack is detected, and the attack actually happened.
+
+### True Negative
+
+A true negative means the system correctly identified that there was no issue.
+
+Example: A normal login happens, and no alert is raised.
+
+### False Positive
+
+A false positive means the system reported an issue, but there was no real problem.
+
+Example: Normal user activity is incorrectly marked as suspicious.
+
+### False Negative
+
+A false negative means the system missed a real issue.
+
+Example: An actual attack happens, but the system does not detect it.
+
+## How to Run the Project
+
+### 1. Open the project folder
+
+```bash
+cd "/Users/rylanrodrigues/Documents/Autonomous AI Log Analysis Agent"
+```
+
+### 2. Start PostgreSQL
+
+```bash
+brew services start postgresql@16
+```
+
+### 3. Create the database
+
+```bash
+createdb log_analysis
+```
+
+If the database already exists, you do not need to create it again.
+
+### 4. Create the environment file
+
+```bash
+cp .env.example .env
+```
+
+The `.env` file stores the database connection string.
+
+Example:
+
+```env
+DATABASE_URL=postgresql+psycopg://your_username@localhost:5432/log_analysis
+APP_NAME=AI Log Analysis Agent
+```
+
+Replace `your_username` with your local computer username if needed.
+
+### 5. Activate the virtual environment
+
+```bash
+source .venv/bin/activate
+```
+
+### 6. Install the required packages
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 7. Run the application
+
+```bash
+uvicorn app.main:app --reload
+```
+
+### 8. Open the application
+
+Open the following URL in your browser:
+
+```text
+http://127.0.0.1:8000
+```
+
+## How to Use the Project
+
+After starting the application, open the dashboard in your browser. The navigation bar at the top allows you to move between different pages.
+
+Use the Upload Dataset page to upload log files.
+
+Use the Analyze Log page to test a single log message.
+
+Use the Model Training page to train the machine learning model and check its performance.
+
+Use the Results page to view logs that have already been analyzed and saved.
+
+## Project Structure
 
 ```text
 Autonomous AI Log Analysis Agent/
+│
 ├── app/
 │   ├── static/
 │   │   ├── index.html
@@ -38,7 +212,7 @@ Autonomous AI Log Analysis Agent/
 │   │   ├── results.html
 │   │   ├── styles.css
 │   │   └── app.js
-│   ├── __init__.py
+│   │
 │   ├── analyzer.py
 │   ├── config.py
 │   ├── database.py
@@ -46,156 +220,78 @@ Autonomous AI Log Analysis Agent/
 │   ├── models.py
 │   ├── parsers.py
 │   └── schemas.py
+│
 ├── tests/
 │   └── test_analyzer.py
+│
 ├── .env.example
 ├── .gitignore
-├── requirements.txt
-└── README.md
+├── README.md
+└── requirements.txt
 ```
 
-## What every file does
+## Important Files
 
-### Backend
+### `app/main.py`
 
-- `app/main.py`: Starts FastAPI, serves the dashboard, and contains API routes for uploads, analysis, reviews, metrics, and deletion.
-- `app/analyzer.py`: Trains the text classifier, classifies log type, detects incident indicators, and assigns TP/TN/FP/FN status.
-- `app/parsers.py`: Reads `.log`, `.txt`, `.csv`, `.json`, `.jsonl`, `.ndjson`, and `.zip` uploads.
-- `app/database.py`: Creates the PostgreSQL connection and supplies database sessions to API routes.
-- `app/models.py`: Defines the single `log_records` PostgreSQL table.
-- `app/schemas.py`: Validates API request and response data.
-- `app/config.py`: Reads `DATABASE_URL` and upload limits from `.env`.
-- `app/__init__.py`: Marks `app` as a Python package.
+This is the main backend file. It creates the FastAPI application and defines the API routes used by the frontend.
 
-### Frontend
+### `app/analyzer.py`
 
-- `app/static/index.html`: Dashboard page with totals and links to the other pages.
-- `app/static/model.html`: Model accuracy, precision, recall, F1, and retraining page.
-- `app/static/upload.html`: Dataset upload page.
-- `app/static/analyze.html`: Single-log testing page.
-- `app/static/results.html`: Results, filters, and analyst verification page.
-- `app/static/styles.css`: Shared colors, navigation, layouts, forms, tables, badges, and mobile responsiveness.
-- `app/static/app.js`: Shared JavaScript that calls the backend API and activates only the features used by the current page.
+This file contains the machine learning logic. It trains the model and generates predictions for log type and alert verification.
 
-### Project files
+### `app/database.py`
 
-- `requirements.txt`: Lists all Python packages to install.
-- `.env.example`: Shows the PostgreSQL environment settings.
-- `.gitignore`: Prevents secrets and local generated files from being committed.
-- `tests/test_analyzer.py`: Tests classification, incident prediction, label parsing, and TP/TN/FP/FN logic.
-- `README.md`: Explains the project and run process.
+This file manages the database connection.
 
-Every file also contains a short explanation at its top.
+### `app/models.py`
 
-## PostgreSQL setup without Docker
+This file defines the database tables used by the project.
 
-You need a PostgreSQL database. You can use:
+### `app/schemas.py`
 
-- PostgreSQL installed in the Antigravity environment, or
-- A hosted PostgreSQL service that gives you a connection URL.
+This file defines the data formats used by the API.
 
-Create a database named `log_analysis`.
+### `app/parsers.py`
 
-Example local connection:
+This file contains helper logic for reading and processing uploaded log files.
 
-```text
-postgresql+psycopg://postgres:your_password@localhost:5432/log_analysis
+### `app/static/`
+
+This folder contains the frontend files, including the HTML pages, CSS styling, and JavaScript behavior.
+
+### `requirements.txt`
+
+This file lists all Python packages required to run the project.
+
+### `.env.example`
+
+This file provides an example environment configuration.
+
+### `.gitignore`
+
+This file tells Git which files should not be uploaded to GitHub, such as `.env`, `.venv`, and cache files.
+
+## Notes
+
+The `.env` file should not be uploaded to GitHub because it may contain private configuration details. Only `.env.example` should be included in the repository.
+
+This project uses a basic machine learning model and sample training data. For production use, the model should be trained with a larger and more realistic dataset.
+
+## Future Improvements
+
+Possible future improvements include:
+
+- User authentication
+- Charts and visual reports
+- Support for more log formats
+- Larger training datasets
+- Better model evaluation
+- Search and filter options for results
+- CSV export
+- Role-based access for analysts and administrators
+
+## Conclusion
+
+AI Log Analysis Agent is a full-stack project that combines backend APIs, machine learning, database storage, and a simple web dashboard. It is designed to support log analysis by helping users classify logs and review alert results more efficiently.
 ```
-
-For a hosted database, copy the provided URL into `.env`. If it starts with `postgresql://`, change it to `postgresql+psycopg://`.
-
-## Run in Antigravity
-
-Open the project folder in Antigravity and run:
-
-```bash
-python -m venv .venv
-```
-
-Activate the environment:
-
-macOS/Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-Windows:
-
-```powershell
-.venv\Scripts\activate
-```
-
-Install packages:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-Create your environment file:
-
-macOS/Linux:
-
-```bash
-cp .env.example .env
-```
-
-Windows:
-
-```powershell
-copy .env.example .env
-```
-
-Open `.env` and replace `your_password` with your PostgreSQL password or paste your hosted PostgreSQL URL.
-
-Run the full-stack application:
-
-```bash
-uvicorn app.main:app --reload
-```
-
-Open:
-
-```text
-http://127.0.0.1:8000
-```
-
-API documentation is available at:
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-## Run tests
-
-```bash
-pytest
-```
-
-## Supported dataset formats
-
-- Plain `.log` or `.txt`: one log per line
-- `.csv`: uses `raw_log`, `log`, `message`, `event`, `description`, or `content`
-- `.json`: a JSON object or array
-- `.jsonl` / `.ndjson`: one JSON object per line
-- `.zip`: processes supported files inside the archive without extracting them to disk
-
-Recognized ground-truth columns:
-
-```text
-ground_truth
-is_incident
-incident
-actual
-label
-```
-
-Recognized positive labels include `true`, `1`, `incident`, `attack`, and `malicious`. Recognized negative labels include `false`, `0`, `normal`, and `benign`.
-
-## Current AI approach
-
-The project uses TF-IDF text features and logistic regression for both log-type classification and supervised incident prediction. Recognizable security indicators are displayed as explanations, but they do not independently determine the incident result.
-
-The dashboard reports metrics from a separate fixed test set that the model does not see during training. Click **Retrain with reviewed logs** to add analyst-reviewed PostgreSQL records to the training set and update stored predictions.
-
-The included examples provide a demonstration baseline. Production accuracy must be measured with a much larger independent labeled dataset collected from the environment where the model will operate.
