@@ -1,0 +1,8 @@
+# This file prevents local secrets, virtual environments, caches, and generated files from entering Git.
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+

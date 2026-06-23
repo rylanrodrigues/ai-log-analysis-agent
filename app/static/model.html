@@ -1,0 +1,64 @@
+<!-- This file is the Model Training page and displays evaluation scores and retraining controls. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Model Training | AI Log Analysis Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">AI Log Analysis Agent</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/">Dashboard</a>
+        <a class="active" href="/model">Model Training</a>
+        <a href="/upload">Upload Dataset</a>
+        <a href="/analyze">Analyze Log</a>
+        <a href="/results">Results</a>
+      </nav>
+      <div class="status"><span></span> API online</div>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <div>
+          <p class="section-label">Model Training</p>
+          <h1>Incident model performance</h1>
+          <p>Check how well the model performs on test examples it did not train on.</p>
+        </div>
+        <button id="train-button" class="primary-button">Retrain with reviewed logs</button>
+      </section>
+
+      <div id="notice" class="notice hidden"></div>
+
+      <section class="dashboard-section">
+        <div class="model-grid">
+          <article class="metric"><span>Test accuracy</span><strong id="model-accuracy">—</strong></article>
+          <article class="metric"><span>Precision</span><strong id="model-precision">—</strong></article>
+          <article class="metric"><span>Recall</span><strong id="model-recall">—</strong></article>
+          <article class="metric"><span>F1 score</span><strong id="model-f1">—</strong></article>
+          <article class="metric"><span>Training samples</span><strong id="training-samples">0</strong></article>
+          <article class="metric"><span>Reviewed samples used</span><strong id="reviewed-samples">0</strong></article>
+        </div>
+        <div class="model-note">
+          <strong>What these numbers mean</strong>
+          <p id="model-note">Loading model information…</p>
+          <small id="trained-at"></small>
+        </div>
+      </section>
+
+      <section class="panel explanation-panel">
+        <h2>How retraining works</h2>
+        <ol>
+          <li>Open the Results page.</li>
+          <li>Mark logs as Incident or Benign.</li>
+          <li>Return here and click the retrain button.</li>
+          <li>The model adds your reviewed logs to its training examples.</li>
+        </ol>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

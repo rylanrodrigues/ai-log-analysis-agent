@@ -1,0 +1,75 @@
+<!-- This file is the Results page and displays predictions, filters, and analyst verification buttons. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Results | AI Log Analysis Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">AI Log Analysis Agent</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/">Dashboard</a>
+        <a href="/model">Model Training</a>
+        <a href="/upload">Upload Dataset</a>
+        <a href="/analyze">Analyze Log</a>
+        <a class="active" href="/results">Results</a>
+      </nav>
+      <div class="status"><span></span> API online</div>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <div>
+          <p class="section-label">Results</p>
+          <h1>Log analysis results</h1>
+          <p>Filter predictions and mark each log as a real incident or benign activity.</p>
+        </div>
+        <button id="clear-button" class="danger-button">Clear all records</button>
+      </section>
+
+      <div id="notice" class="notice hidden"></div>
+
+      <section class="panel results-panel">
+        <div class="filters">
+          <select id="type-filter" aria-label="Filter by log type">
+            <option value="">All log types</option>
+            <option value="system">System</option>
+            <option value="application">Application</option>
+            <option value="security">Security</option>
+          </select>
+          <select id="validation-filter" aria-label="Filter by validation status">
+            <option value="">All validation states</option>
+            <option value="UNVERIFIED_POSITIVE">Unverified positive</option>
+            <option value="UNVERIFIED_NEGATIVE">Unverified negative</option>
+            <option value="TRUE_POSITIVE">True positive</option>
+            <option value="TRUE_NEGATIVE">True negative</option>
+            <option value="FALSE_POSITIVE">False positive</option>
+            <option value="FALSE_NEGATIVE">False negative</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Log</th>
+                <th>Type</th>
+                <th>Prediction</th>
+                <th>Severity</th>
+                <th>Validation</th>
+                <th>Analyst review</th>
+              </tr>
+            </thead>
+            <tbody id="results-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

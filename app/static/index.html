@@ -1,0 +1,80 @@
+<!-- This file is the Dashboard page and shows a simple overview plus database totals. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | AI Log Analysis Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">AI Log Analysis Agent</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="/">Dashboard</a>
+        <a href="/model">Model Training</a>
+        <a href="/upload">Upload Dataset</a>
+        <a href="/analyze">Analyze Log</a>
+        <a href="/results">Results</a>
+      </nav>
+      <div class="status"><span></span> API online</div>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <div>
+          <p class="section-label">Dashboard</p>
+          <h1>Log analysis overview</h1>
+          <p>See your main totals and choose what you want to do next.</p>
+        </div>
+        <button id="refresh-button" class="secondary-button">Refresh dashboard</button>
+      </section>
+
+      <div id="notice" class="notice hidden"></div>
+
+      <section class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Metrics</p>
+            <h2>Database summary</h2>
+          </div>
+        </div>
+        <div class="metrics-grid">
+          <article class="metric"><span>Total logs</span><strong id="total-logs">0</strong></article>
+          <article class="metric"><span>Predicted incidents</span><strong id="incident-count">0</strong></article>
+          <article class="metric"><span>Analyst reviewed</span><strong id="reviewed-count">0</strong></article>
+          <article class="metric"><span>Reviewed accuracy</span><strong id="accuracy">—</strong></article>
+        </div>
+      </section>
+
+      <section class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-label">Pages</p>
+            <h2>Choose an action</h2>
+          </div>
+        </div>
+        <div class="page-links">
+          <a class="page-card" href="/model">
+            <strong>Model Training</strong>
+            <span>View model accuracy and retrain it with reviewed logs.</span>
+          </a>
+          <a class="page-card" href="/upload">
+            <strong>Upload Dataset</strong>
+            <span>Upload a file containing many log records.</span>
+          </a>
+          <a class="page-card" href="/analyze">
+            <strong>Analyze Log</strong>
+            <span>Paste and test one log entry.</span>
+          </a>
+          <a class="page-card" href="/results">
+            <strong>Results</strong>
+            <span>Review predictions and confirm incident or benign.</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

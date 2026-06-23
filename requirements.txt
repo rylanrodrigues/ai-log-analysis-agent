@@ -1,0 +1,11 @@
+# This file lists the Python packages that Antigravity must install before running the project.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.34,<1
+sqlalchemy>=2.0,<3
+psycopg[binary]>=3.2,<4
+pydantic-settings>=2.8,<3
+python-multipart>=0.0.20,<1
+scikit-learn>=1.6,<2
+pytest>=8,<10
+httpx>=0.28,<1
+

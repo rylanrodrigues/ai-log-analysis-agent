@@ -1,0 +1,59 @@
+<!-- This file is the Analyze Log page and lets the user test one raw log entry. -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analyze Log | AI Log Analysis Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/">AI Log Analysis Agent</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/">Dashboard</a>
+        <a href="/model">Model Training</a>
+        <a href="/upload">Upload Dataset</a>
+        <a class="active" href="/analyze">Analyze Log</a>
+        <a href="/results">Results</a>
+      </nav>
+      <div class="status"><span></span> API online</div>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <div>
+          <p class="section-label">Analyze Log</p>
+          <h1>Test one log entry</h1>
+          <p>Paste a raw log to see its type, incident prediction, confidence, and severity.</p>
+        </div>
+      </section>
+
+      <div id="notice" class="notice hidden"></div>
+
+      <section class="panel form-panel">
+        <form id="manual-form">
+          <label>
+            Raw log
+            <textarea id="raw-log" rows="9" required>Failed password for root from 192.168.1.50 after repeated login attempts</textarea>
+          </label>
+          <button class="primary-button" type="submit">Analyze log</button>
+        </form>
+      </section>
+
+      <section id="single-result" class="panel single-result hidden">
+        <p class="section-label">Latest Analysis</p>
+        <h2 id="single-result-title">Result</h2>
+        <div class="result-summary">
+          <div><span>Log type</span><strong id="single-log-type">—</strong></div>
+          <div><span>Prediction</span><strong id="single-prediction">—</strong></div>
+          <div><span>Confidence</span><strong id="single-confidence">—</strong></div>
+          <div><span>Severity</span><strong id="single-severity">—</strong></div>
+        </div>
+        <p id="single-explanation" class="muted"></p>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
